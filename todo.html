@@ -1,0 +1,165 @@
+<div class="one">
+    <h1>Hello</h1>
+</div> 
+<h1 class="ok">One</h1>
+<h1 class="ok">Two</h1>
+
+<script>
+    // var div=document.getElementById("one")
+    // // console.log(div.innerHTML)
+    // div.textContent="<h1>Bye</h1>"
+    var div=document.querySelectorAll(".ok")
+    for(count=0;count<=div.length;count=count+1){
+        console.log(div[count].textContent)
+    }
+</script> 
+<div>
+    <h1>Praveen</h1>
+    <h1>John</h1>
+</div>
+<script>
+    var div=document.querySelector("div")
+    var h1=document.createElement("h1")
+    h1.textContent="Hello"
+    div.insertAdjacentElement("beforebegin","Hello")
+    // div.append("Hello")
+    // div.append("Hello")
+    // div.prepend("Hello")
+</script>
+
+<div>
+    <h1>Hello</h1>
+</div>
+<script>
+    
+function square(x) {
+  return x * x;
+}
+
+// Arrow function 
+let squareArrow = (x) => x * x;
+
+console.log(square(4));      // Output: 16
+console.log(squareArrow(4)); // Output: 16
+
+
+//higher order function
+function greet(name) {
+  return "Hello, " + name;
+}
+
+function processUserInput(callback) {
+  const name = "Naveena";
+  console.log(callback(name));
+}
+
+processUserInput(greet); 
+// Output: Hello, Naveena
+
+let grade = 'E';
+switch(grade){
+    case 'A':
+        console.log("Excellent work!");
+        break;
+    case 'B':
+        console.log("Good job!");
+        break;
+    case 'C':
+        console.log("Fair Performance");
+        break;
+    case 'D':
+        console.log("Needs improvement.");
+        break;
+    case 'E':
+        console.log("Failed");
+        break;
+    default:
+        console.log("Invalid grade");
+        break;
+
+
+}
+const fruits = ["apple","banana","orange","mango"];
+for (const fruit of fruits)
+{
+    console.log(fruit);
+}
+
+let count=1;
+do{
+    console.log("Count is:" +count);
+    count++;
+}while(count<=5)
+
+const person = {
+    name:"alice",
+    age:25,
+    city:"New york"
+};
+
+for(const key in person)
+{
+    console.log(`${key}: ${person[key]}`);
+}
+
+let numbers = [1,2,3,4,5,6,7,8,9,10];
+let evenNumbers = numbers.filter(num => num%2 === 0);
+console.log(evenNumbers);
+
+console.log(5 == "5");   // true  (string "5" is converted to number 5)
+console.log(0 == false); // true  (false is converted to 0)
+console.log(null == undefined); // true (special case)
+
+console.log(5 === "5");   // false (number vs string)
+console.log(5 === 5);     // true  (same type & value)
+console.log(0 === false); // false (number vs boolean)
+
+function counter() {
+  let count = 0; // outer variable
+
+  return function() { // inner function (closure)
+    count++;
+    return count;
+  };
+}
+
+const myCounter = counter();
+
+console.log(myCounter()); // 1
+console.log(myCounter()); // 2
+console.log(myCounter()); // 3
+
+function fetchData() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Data received!");
+    }, 2000);
+  });
+}
+
+async function getData() {
+  console.log("Fetching...");
+  let result = await fetchData(); // wait for 2 sec
+  console.log(result);
+}
+
+getData();
+
+let myPromise = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) {
+    resolve("Task completed!");
+  } else {
+    reject("Something went wrong!");
+  }
+});
+
+myPromise
+  .then((message) => console.log(message))  // success
+  .catch((error) => console.log(error));    // error
+
+
+</script>
+
+

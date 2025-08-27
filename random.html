@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number</title>
+</head>
+<body>
+    <h1>Guess the Number from 1 to 10</h1>
+    <input id="guessnumber">
+    <button onclick="check()">Check</button>
+    <p id="result">You are Wrong/Right!</p>
+    <p id="score">Score:10</p>
+    <script>
+        var guessnumber=document.getElementById("guessnumber")
+        var result=document.getElementById("result")
+        var randomnumber = Math.floor(Math.random()*10)+1
+        var score=document.getElementById("score")
+        var totalscore=10
+        function check()
+        {
+            var enterednumber = guessnumber.value
+            if(randomnumber==enterednumber)
+        {
+            console.log("Right")
+            result.textContent="Right"
+            alert("You Won")
+        }
+        else{
+            totalscore=totalscore-1
+            score.textContent="score:"+totalscore
+            result.textContent="Wrong"
+        }
+        }
+    </script>
+</body>
+</html>
+
+<style>
+    div{
+        background-color: black;
+        width: 100px;
+        height: 100px;
+        transition: 2s;
+    }
+    .widthmax{
+        width: 900px;
+    }
+
+</style>
+<div id="box">
+</div>
+<button onclick="change()">Change color</button>
+<script>
+    //select box
+    var box=document.getElementById("box")
+    function change()
+    {
+        // box.style.backgroundColor="red"
+        box.setAttribute("class","widthmax")
+
+    }
+</script>
+<!-- //question1 -->
+<input id="inputbox" onkeyup="update()">
+<h1 id="result">
+
+</h1>
+<script>
+    var inputbox=document.getElementById("inputbox")
+    var result=document.getElementById("result")
+    function update()
+    {
+        result.textContent=inputbox.value
+    }
+</script>
+<!-- //question 2 -->
+<button onclick="update()">Add</button>
+<div id="result">
+
+</div>
+<script>
+    var div=document.getElementById("result")
+    function update()
+    {
+        //Create new element
+        var listitem=document.createElement("h1")
+        listitem.textContent="Hello"
+        div.append(listitem)
+    }
+</script> 
+<!-- //question3 -->
+<style>
+    div{
+        background-color: black;
+        width: 100px;
+        height: 100px;
+        transition: 2s;
+    }
+    .widthmax{
+        width: 900px;
+    }
+
+</style>
+<div id="box">
+</div>
+<button onclick="change()">Change color</button>
+<script>
+    //select box
+    var box=document.getElementById("box")
+    function change()
+    {
+        // box.style.backgroundColor="red"
+        box.setAttribute("class","widthmax")
+
+    }
+</script>
+<!-- //question4 -->
+ <button id="btn" onclick="update()">Change color</button>
+ <script>
+    var btn=document.getElementById("btn")
+
+    function update()
+    {
+        btn.style.backgroundColor="red"
+    }
+
+ </script> 
+<!-- //question5 -->
+ <h1 id="result">Name</h1>
+ <button onclick="update(event)">John</button>
+ <button onclick="update(event)">Praveen</button>
+ <button onclick="update(event)">Jack</button>
+ <script>
+    //select h1
+    var h1=document.getElementById("result")
+    function update()
+    {
+        h1.textContent=event.target.textContent
+    }
+ </script>
+<h1 onclick="deleteitem(event)">One</h1>
+<h1 onclick="deleteitem(event)">Two</h1>
+<h1 onclick="deleteitem(event)">Three</h1>
+<h1 onclick="deleteitem(event)">Four</h1>
+<h1 onclick="deleteitem(event)">Five</h1>
+<h1 onclick="deleteitem(event)">Six</h1>
+<h1 onclick="deleteitem(event)">Seven</h1>
+ <script>
+    
+    function deleteitem(event)
+    {
+        event.target.remove()
+    }
+ </script>
